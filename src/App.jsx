@@ -3,7 +3,6 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import IncidentDetails from './pages/IncidentDetails';
 import NewIncident from './pages/NewIncident';
-import CallSupport from './components/CallSupport';
 
 export default function App() {
   return (
@@ -17,7 +16,6 @@ export default function App() {
             <Route path="/new" element={<NewIncident />} />
           </Routes>
         </main>
-        <CallSupport />
       </div>
     </BrowserRouter>
   );

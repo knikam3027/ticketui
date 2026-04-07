@@ -42,8 +42,26 @@ export default function ChatPanel({ incidentId }) {
     'Why did this happen?',
     'Show similar incidents',
     'What should L1 team do first?',
-    'Generate a restart script',
+    'Generate a remediation script',
   ];
+
+  const handleQuickQuestion = async (text) => {
+    if (loading) return;
+    setMessages((prev) => [...prev, { role: 'user', content: text }]);
+    setInput('');
+    setLoading(true);
+    try {
+      const { data } = await sendChat(text, incidentId);
+      setMessages((prev) => [...prev, { role: 'assistant', content: data.reply }]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        { role: 'assistant', content: 'Sorry, I encountered an error. Please try again.' },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="bg-gray-900 rounded-lg border border-gray-800 flex flex-col h-[500px]">
@@ -95,8 +113,9 @@ export default function ChatPanel({ incidentId }) {
         {quickQuestions.map((q) => (
           <button
             key={q}
-            onClick={() => { setInput(q); }}
-            className="text-[11px] bg-gray-800 text-gray-400 hover:text-white px-2 py-1 rounded border border-gray-700 hover:border-gray-500"
+            onClick={() => handleQuickQuestion(q)}
+            disabled={loading}
+            className="text-[11px] bg-gray-800 text-gray-400 hover:text-white disabled:opacity-50 px-2 py-1 rounded border border-gray-700 hover:border-gray-500"
           >
             {q}
           </button>
