@@ -35,13 +35,14 @@ export default function IncidentDetails() {
 
       // If already analyzed, build analysis from existing data
       if (data.predictedRootCause && data.solutions?.length > 0) {
+        const latestSolution = data.solutions[data.solutions.length - 1];
         setAnalysis({
           summary: data.summary,
           severity: data.severity,
           rootCause: data.predictedRootCause,
           confidence: data.confidence,
-          recommendedSteps: data.solutions[0]?.recommendedSteps || [],
-          generatedScript: data.solutions[0]?.generatedScript || '',
+          recommendedSteps: latestSolution?.recommendedSteps || [],
+          generatedScript: latestSolution?.generatedScript || '',
           similarIncidents: [],
         });
       }
